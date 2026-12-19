@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD: registry-dev-only
+      POSTGRES_DB: registry
+    ports:
+      - "5443:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U registry -d registry"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://registry:registry-dev-only@db:5432/registry
+      API_KEY: dev-only-change-me
+    ports:
+      - "8013:8000"
+    depends_on:
+      db:
+        condition: service_healthy

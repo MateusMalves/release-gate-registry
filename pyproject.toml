@@ -1,0 +1,19 @@
+[project]
+name = "release-gate-registry"
+version = "0.1.0"
+description = "Build provenance, quality gates and environment promotions (FastAPI + SQLAlchemy + Alembic)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/api.py" = ["B008"]
